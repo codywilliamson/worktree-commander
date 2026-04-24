@@ -1,7 +1,6 @@
 using WorktreeCommander.Core.Configuration;
 using WorktreeCommander.Core.Paths;
 using WorktreeCommander.Core.Registry;
-using WorktreeCommander.Core.Storage;
 
 namespace WorktreeCommander.Core.Initialization;
 
@@ -9,13 +8,13 @@ public sealed class AppInitializer(
     IAppPathResolver appPathResolver,
     PathNormalizer pathNormalizer,
     IConfigService configService,
-    JsonFileStore jsonFileStore)
+    IRegistryService registryService)
 {
     public async Task<InitResult> InitializeAsync(InitOptions options, CancellationToken cancellationToken = default)
     {
         var paths = appPathResolver.Resolve();
         var configExisted = configService.Exists();
-        var registryExisted = File.Exists(paths.RegistryFilePath);
+        var registryExisted = registryService.Exists();
 
         if (!configExisted || options.Force)
         {
@@ -31,7 +30,7 @@ public sealed class AppInitializer(
 
         if (!registryExisted || options.Force)
         {
-            await jsonFileStore.SaveAsync(paths.RegistryFilePath, new WorktreeRegistry(), cancellationToken);
+            await registryService.SaveAsync(new WorktreeRegistry(), cancellationToken);
         }
 
         return new InitResult(

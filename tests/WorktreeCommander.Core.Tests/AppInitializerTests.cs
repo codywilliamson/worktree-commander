@@ -2,6 +2,7 @@ using System.Text.Json;
 using WorktreeCommander.Core.Configuration;
 using WorktreeCommander.Core.Initialization;
 using WorktreeCommander.Core.Paths;
+using WorktreeCommander.Core.Registry;
 using WorktreeCommander.Core.Storage;
 
 namespace WorktreeCommander.Core.Tests;
@@ -83,7 +84,7 @@ public sealed class AppInitializerTests
             new FixedAppPathResolver(paths),
             new PathNormalizer(homeDirectory),
             new ConfigService(new FixedAppPathResolver(paths), new JsonFileStore()),
-            new JsonFileStore());
+            new RegistryService(new FixedAppPathResolver(paths), new JsonFileStore()));
     }
 
     private static string CreateTempDirectory()

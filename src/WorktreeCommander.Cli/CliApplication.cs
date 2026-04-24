@@ -2,10 +2,7 @@ using System.CommandLine;
 using System.CommandLine.Invocation;
 using Microsoft.Extensions.DependencyInjection;
 using WorktreeCommander.Cli.Commands;
-using WorktreeCommander.Core.Configuration;
-using WorktreeCommander.Core.Initialization;
-using WorktreeCommander.Core.Paths;
-using WorktreeCommander.Core.Storage;
+using WorktreeCommander.Core;
 using WorktreeCommander.Git;
 
 namespace WorktreeCommander.Cli;
@@ -29,12 +26,8 @@ public static class CliApplication
     private static ServiceProvider CreateServices()
     {
         return new ServiceCollection()
-            .AddSingleton<IAppPathResolver, AppPathResolver>()
-            .AddSingleton<PathNormalizer>()
-            .AddSingleton<JsonFileStore>()
-            .AddSingleton<AppInitializer>()
-            .AddSingleton<IGitClient, CliWrapGitClient>()
-            .AddSingleton<IConfigService, ConfigService>()
+            .AddWorktreeCommanderCore()
+            .AddWorktreeCommanderGit()
             .BuildServiceProvider();
     }
 
