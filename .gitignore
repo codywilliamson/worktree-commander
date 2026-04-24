@@ -1,0 +1,60 @@
+# build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+out/
+publish/
+
+# test and coverage artifacts
+TestResults/
+BenchmarkDotNet.Artifacts/
+coverage/
+coverage-*/
+coverage.*
+*.coverage
+*.coveragexml
+*.trx
+
+# packages
+packages/
+*.nupkg
+*.snupkg
+
+# ide and editor state
+.vs/
+.idea/
+_ReSharper*/
+*.DotSettings.user
+*.suo
+*.user
+*.userosscache
+*.rsuser
+*.sln.docstates
+
+# vscode workspace state
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# logs and temp files
+*.log
+logs/
+*.tmp
+*.temp
+
+# local env and machine-specific config
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.local.json
+local.settings.json
+
+# os files
+.DS_Store
+Thumbs.db
+Desktop.ini
