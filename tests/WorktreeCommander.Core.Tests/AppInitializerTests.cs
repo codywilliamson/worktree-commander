@@ -1,4 +1,5 @@
 using System.Text.Json;
+using WorktreeCommander.Core.Configuration;
 using WorktreeCommander.Core.Initialization;
 using WorktreeCommander.Core.Paths;
 using WorktreeCommander.Core.Storage;
@@ -81,6 +82,7 @@ public sealed class AppInitializerTests
         return new AppInitializer(
             new FixedAppPathResolver(paths),
             new PathNormalizer(homeDirectory),
+            new ConfigService(new FixedAppPathResolver(paths), new JsonFileStore()),
             new JsonFileStore());
     }
 

@@ -1,6 +1,7 @@
+using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
 using Spectre.Console;
-using System.CommandLine;
+using WorktreeCommander.Core.Configuration;
 using WorktreeCommander.Core.Paths;
 using WorktreeCommander.Git;
 
@@ -16,10 +17,11 @@ public static class DoctorCommand
         {
             var appPathResolver = services.GetRequiredService<IAppPathResolver>();
             var gitClient = services.GetRequiredService<IGitClient>();
+            var configService = services.GetRequiredService<IConfigService>();
 
             var paths = appPathResolver.Resolve();
             var gitAvailability = await gitClient.CheckAvailabilityAsync(cancellationToken);
-            var configExists = File.Exists(paths.ConfigFilePath);
+            var configExists = configService.Exists();
             var registryExists = File.Exists(paths.RegistryFilePath);
 
             var table = new Table()

@@ -1,7 +1,8 @@
-using Microsoft.Extensions.DependencyInjection;
 using System.CommandLine;
 using System.CommandLine.Invocation;
+using Microsoft.Extensions.DependencyInjection;
 using WorktreeCommander.Cli.Commands;
+using WorktreeCommander.Core.Configuration;
 using WorktreeCommander.Core.Initialization;
 using WorktreeCommander.Core.Paths;
 using WorktreeCommander.Core.Storage;
@@ -33,6 +34,7 @@ public static class CliApplication
             .AddSingleton<JsonFileStore>()
             .AddSingleton<AppInitializer>()
             .AddSingleton<IGitClient, CliWrapGitClient>()
+            .AddSingleton<IConfigService, ConfigService>()
             .BuildServiceProvider();
     }
 
