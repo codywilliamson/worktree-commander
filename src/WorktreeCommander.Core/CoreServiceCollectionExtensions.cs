@@ -5,6 +5,7 @@ using WorktreeCommander.Core.Initialization;
 using WorktreeCommander.Core.Paths;
 using WorktreeCommander.Core.Registry;
 using WorktreeCommander.Core.Storage;
+using WorktreeCommander.Core.Tasks;
 
 namespace WorktreeCommander.Core;
 
@@ -17,6 +18,7 @@ public static class CoreServiceCollectionExtensions
         services.TryAddSingleton<JsonFileStore>();
         services.TryAddSingleton<IConfigService, ConfigService>();
         services.TryAddSingleton<IRegistryService, RegistryService>();
+        services.TryAddSingleton<ITaskIdGenerator, TaskIdGenerator>();
         services.TryAddSingleton<AppInitializer>();
 
         return services;
