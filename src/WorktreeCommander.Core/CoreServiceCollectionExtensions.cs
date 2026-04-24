@@ -6,6 +6,7 @@ using WorktreeCommander.Core.Paths;
 using WorktreeCommander.Core.Registry;
 using WorktreeCommander.Core.Storage;
 using WorktreeCommander.Core.Tasks;
+using WorktreeCommander.Core.Time;
 
 namespace WorktreeCommander.Core;
 
@@ -19,6 +20,8 @@ public static class CoreServiceCollectionExtensions
         services.TryAddSingleton<IConfigService, ConfigService>();
         services.TryAddSingleton<IRegistryService, RegistryService>();
         services.TryAddSingleton<ITaskIdGenerator, TaskIdGenerator>();
+        services.TryAddSingleton<ITaskService, TaskService>();
+        services.TryAddSingleton<ISystemClock, SystemClock>();
         services.TryAddSingleton<AppInitializer>();
 
         return services;
